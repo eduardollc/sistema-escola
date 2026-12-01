@@ -47,33 +47,37 @@ body {
     border-right: 1px solid #E2E8F0;
 }
 
-.lado-esquerdo h3 {
-    margin-bottom: 20px;
-    color: #CBD5E1;
-}
 
-.lado-esquerdo ul {
+.menu-lateral ul {
     list-style: none;
 }
 
-.lado-esquerdo li {
+.menu-lateral li {
     margin-bottom: 10px;
+    
 }
 
-.lado-esquerdo a {
+.menu-lateral a {
     display: flex;
     justify-content: center;
     align-items: center;
+
     width: 100%;
+    padding: 10px;
+
+    border: 1px solid #0F766E;
+    border-radius: 8px;
+    background-color: #0F766E;
 
     color: white;
     text-decoration: none;
     text-align: center;
+    font-size: 14px;
+    font-weight: bold; 
+}
 
-    border: 10px solid #0F766E;
-    border-radius: 10px;
-    background-color: #0F766E;
-    font-weight: bold;
+.menu-lateral img{
+    width: 25px;
 }
 
 /* CONTEÚDO PRINCIPAL */
