@@ -62,6 +62,6 @@ def excluir(request,id):
     aluno = get_object_or_404(Aluno, id=id)
     if request.method == 'POST':
         aluno.delete()
-        return redirect('alunos/pesquisar/')
+        return redirect('alunos/pesquisar.html/')
 
     return render(request, 'alunos/excluir.html', {'aluno':aluno})
