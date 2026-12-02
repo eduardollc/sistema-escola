@@ -54,7 +54,7 @@ def atualizar(request, id):
         aluno.endereco = request.POST.get('endereco')
         aluno.save()
 
-        return redirect('alunos/pesquisar/')
+        return redirect('pesquisar_alunos')
 
     return render(request, 'alunos/atualizar.html', {'aluno':aluno})
 
@@ -62,6 +62,6 @@ def excluir(request,id):
     aluno = get_object_or_404(Aluno, id=id)
     if request.method == 'POST':
         aluno.delete()
-        return redirect('alunos/pesquisar.html/')
+        return redirect('pesquisar_alunos')
 
     return render(request, 'alunos/excluir.html', {'aluno':aluno})
