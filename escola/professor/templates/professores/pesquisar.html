@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Cadastrar aluno
+{% endblock %}
+
+{% block conteudo %}
+
+        <div class="painel">
+
+            <h2>Professores cadastrados</h2>
+            <p>Confira os professores registrados no sistema</p>
+
+            <hr>
+
+            <!-- Campo de pesquisa -->
+            <form class="campo-pesquisa" method="GET">
+                <input type="text" placeholder="Pesquisar professor pelo nome ou e-mail">
+
+                <button class="botao" type="submit">
+                    Pesquisar
+                </button>
+            </form>
+
+            <hr>
+
+            <ul>
+
+                {% for professor in professor %}
+
+                <li>
+                    <span class="nome">{{ professor.nome }}</span>
+                    <span class="dados">e-mail: {{ professor.email }}</span>
+
+                    <div class="acoes">
+                        <a href="">
+                            <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
+                        </a>
+                
+                        <a href="">
+                            <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
+                        </a>
+                    </div>
+                    
+                </li>
+
+                {% empty %}
+
+                <p>Nenhum professor encontrado.</p>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+{% endblock %}

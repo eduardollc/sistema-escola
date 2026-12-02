@@ -28,3 +28,9 @@ def lista(request):
         {"professor":professor}
 
     )
+
+def pesquisar(request):
+    if request.method == 'GET':
+        nome = request.GET.get('nome', '')
+        professor = Professor.objects.filter(nome__icontains = nome)
+        return render(request, 'professores/pesquisar.html', {'professor':professor})

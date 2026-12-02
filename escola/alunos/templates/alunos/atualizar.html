@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Atualizar aluno
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel">
+
+    <h2>Cadastro de alunos</h2>
+    <p>Preencha os dados para cadastrar um novo aluno.</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="matricula">Matrícula</label>
+        <input class="campo" type="text" id="matricula" name="matricula" placeholder="Digite a matrícula" value="{{aluno.matricula}}">
+
+        <label for="nome">Nome do aluno</label>
+        <input class="campo" type="text" id="nome" name="nome" placeholder="Digite o nome completo" value="{{aluno.nome}}">
+
+        <label for="cpf">CPF</label>
+        <input class="campo" type="text" id="cpf" name="cpf" placeholder="00000000000" value="{{aluno.cpf}}">
+
+        <label for="idade">Idade</label>
+        <input class="campo" type="number" id="idade" name="idade" placeholder="Idade do aluno" value="{{aluno.idade}}">
+
+        <label for="email">Email</label>
+        <input class="campo" type="email" id="email" name="email" placeholder="exemplo@email.com" value="{{aluno.email}}">
+
+        <label for="telefone">Telefone</label>
+        <input class="campo" type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000" value="{{aluno.telefone}}">
+
+        <label for="endereco">Endereço</label>
+        <input class="campo" type="text" id="endereco" name="endereco" placeholder="Endereço do aluno" value="{{aluno.endereco}}">
+
+        <div class="botoes-atualizar">
+            <input class="botao" type="submit" value="Atualizar">
+            <a class="botao" href="{% url 'pesquisar_alunos' %}">Cancelar</a>
+        </div>
+        
+    </form>
+
+</div>
+
+{% endblock %}

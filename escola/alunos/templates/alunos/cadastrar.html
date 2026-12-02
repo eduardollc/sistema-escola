@@ -1,99 +1,46 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'alunos/styles.css' %}">
-    <title>Cadastrar aluno</title>
-</head>
-<body>
 
-    <header class="titulo-principal">
-        <h1>Escola</h1>
-    </header>
+{% extends 'base.html' %}
 
-    <aside class="lado-esquerdo">
-        <nav class="menu-lateral">
+{% block titulo %}
+Cadastrar aluno
+{% endblock %}
 
-            <img src="https://img.icons8.com/?size=100&id=vB3C82RDvwwa&format=png&color=000000" alt="alunos">
+{% block conteudo %}
 
-            <ul>
-                <li>
-                    <a href="{% url 'lista_alunos' %}">Lista de alunos</a>
-                </li>
-            </ul>
+<div class="painel">
 
-            <ul>
-                <li>
-                    <a href="{% url 'cadastrar_alunos' %}">Cadastrar aluno</a>
-                </li>
-            </ul>
+    <h2>Cadastro de alunos</h2>
+    <p>Preencha os dados para cadastrar um novo aluno.</p>
 
-            <ul>
-                <li>
-                    <a href="{% url 'pesquisar_alunos' %}">Pesquisar Alunos</a>
-                </li>
-            </ul>
+    <hr>
 
-            <ul>
-                <li>
-                    <a href="{% url 'cadastrar_professores' %}">Cadastrar professor</a>
-                </li>
-            </ul>
+    <form method="POST">
+        {% csrf_token %}
 
-            <ul>
-                <li>
-                    <a href="{% url 'lista_professores' %}">Lista professor</a>
-                </li>
-            </ul>
-            
-        </nav>
+        <label for="matricula">Matrícula</label>
+        <input class="campo" type="text" id="matricula" name="matricula" placeholder="Digite a matrícula" required>
 
-    </aside>
+        <label for="nome">Nome do aluno</label>
+        <input class="campo" type="text" id="nome" name="nome" placeholder="Digite o nome completo" required>
 
-    <main class="centro">
+        <label for="cpf">CPF</label>
+        <input class="campo" type="text" id="cpf" name="cpf" placeholder="00000000000" required>
 
-        <div class="painel">
+        <label for="idade">Idade</label>
+        <input class="campo" type="number" id="idade" name="idade" placeholder="Idade do aluno" required>
 
-            <h2>Cadastro de alunos</h2>
-            <p>Preencha os dados para cadastrar um novo aluno.</p>
+        <label for="email">Email</label>
+        <input class="campo" type="email" id="email" name="email" placeholder="exemplo@email.com" required>
 
-            <hr>
+        <label for="telefone">Telefone</label>
+        <input class="campo" type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000">
 
-            <form method="POST">
-                {% csrf_token%}
-                <label for="matricula">Matrícula</label>
-                <input type="text" name="matricula" placeholder="Digite a matricula" required>
+        <label for="endereco">Endereço</label>
+        <input class="campo" type="text" id="endereco" name="endereco" placeholder="Endereço do aluno">
 
-                <label for="nome">Nome do aluno</label>
-                <input type="text" name="nome" placeholder="Digite o nome completo" required>
+        <input class="botao" type="submit" value="Cadastrar aluno">
+    </form>
 
-                <label for="cpf">CPF</label>
-                <input type="text" name="cpf" placeholder="00000000000" required>
+</div>
 
-                <label for="idade">Idade</label>
-                <input type="number" name="idade" placeholder="Idade do aluno" required>
-
-                <label for="email">Email</label>
-                <input type="email" name="email" placeholder="exemplo@email.com" required>
-
-                <label for="telefone">Telefone</label>
-                <input type="text" name="telefone" placeholder="(00) 00000-0000">
-
-                <label for="endereco">Endereço</label>
-                <input type="text" name="endereco" placeholder="Endereço do aluno">
-
-                <input class="botao" type="submit" value="Cadastrar aluno">
-             </form>
-
-        </div> 
-
-    </main>
-
-    <footer class="rodape">
-        <p>Sistema cadastro de alunos</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

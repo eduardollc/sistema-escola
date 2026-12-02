@@ -23,18 +23,24 @@ body {
     grid-row: 1;
 
     display: flex;
-    justify-content: start;
-    align-items: start;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
 
+    padding: 0 25px;
     border-bottom: 1px solid #E2E8F0;
+}
+
+.titulo-principal img {
+    width: 45px;
+    height: 45px;
+    margin: 0;
 }
 
 .titulo-principal h1 {
     color: #111827;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
+    font-size: 30px;
+    padding: 0;
 }
 
 /* MENU LATERAL */
@@ -57,27 +63,42 @@ body {
     
 }
 
+.menu-lateral h5 {
+    margin-bottom: 5px;
+    color: #64748B;;
+}
+
 .menu-lateral a {
     display: flex;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
 
     width: 100%;
     padding: 10px;
 
-    border: 1px solid #0F766E;
-    border-radius: 8px;
-    background-color: #0F766E;
-
-    color: white;
+    color: black;
     text-decoration: none;
     text-align: center;
     font-size: 14px;
-    font-weight: bold; 
+
+    gap: 5px;
+ 
+}
+
+.menu-lateral a:hover {
+    background-color: #E6F4F1;
+    color: black;
+    border-radius: 10px;
+}
+
+.menu-lateral a.ativo {
+    background-color: #E6F4F1;
+    color: black;
+    border-radius: 10px;
 }
 
 .menu-lateral img{
-    width: 25px;
+    width: 15px;
 }
 
 /* CONTEÚDO PRINCIPAL */
@@ -99,7 +120,7 @@ body {
     margin-top: 10px;
 }
 
-.centro hr {
+hr {
     border: none;
     border-top: 1px solid #E2E8F0;
     margin: 15px 0;
@@ -116,7 +137,7 @@ body {
     color: #111827;
 }
 
-.painel input {
+.campo {
     border: 1px solid #D1D5DB;
     width: 100%;
     max-width: 600px;
@@ -156,9 +177,8 @@ body {
 
 .painel li {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 15px;
 
     padding: 15px;
     border: 1px solid #E2E8F0;
@@ -167,15 +187,31 @@ body {
 }
 
 .nome {
+    flex: 1;
     font-weight: 600;
     color: #111827;
 }
 
 .dados {
+
     color: #0F766E;
     font-size: 14px;
-    font-weight: 500;
+}
 
+.acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    min-width: 65px;
+}
+
+.acoes img {
+    width: 20px;
+    display: block;
+}
+
+.acoes a {
     display: flex;
     align-items: center;
 }
@@ -191,10 +227,27 @@ body {
     margin-top: 10px;
     font-size: 15px;
     font-weight: bold;
+    
 }
 
 .botao:hover {
     cursor: pointer;
+}
+
+.botoes-atualizar {
+    display: flex;
+    gap: 10px;
+}
+
+.botoes-atualizar .botao {
+    flex: 1;
+    width: 50%;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.botoes-atualizar a{
+    text-decoration: none;
 }
 
 

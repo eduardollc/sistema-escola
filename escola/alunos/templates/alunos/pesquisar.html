@@ -1,58 +1,9 @@
+{% extends 'base.html' %}
+{% block titulo %}
+Cadastrar aluno
+{% endblock %}
 
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'alunos/styles.css' %}">
-    <title>Lista de alunos</title>
-</head>
-<body>
-
-    <header class="titulo-principal">
-        <h1>Escola</h1>
-    </header>
-
-    <aside class="lado-esquerdo">
-        <nav>
-
-            <ul>
-                <li>
-                    <a href="{% url 'lista_alunos' %}">Lista de alunos</a>
-                </li>
-            </ul>
-
-            <ul>
-                <li>
-                    <a href="{% url 'cadastrar_alunos' %}">Cadastrar aluno</a>
-                </li>
-            </ul>
-
-            <ul>
-                <li>
-                    <a href="{% url 'pesquisar_alunos' %}">Pesquisar Alunos</a>
-                </li>
-            </ul>
-
-            <ul>
-                <li>
-                    <a href="{% url 'cadastrar_professores' %}">Cadastrar professor</a>
-                </li>
-            </ul>
-
-            <ul>
-                <li>
-                    <a href="{% url 'lista_professores' %}">Lista professor</a>
-                </li>
-            </ul>
-
-            
-
-        </nav>
-    </aside>
-
-    <main class="centro">
+{% block conteudo %}
 
         <div class="painel">
 
@@ -63,7 +14,7 @@
 
             <!-- Campo de pesquisa -->
             <form class="campo-pesquisa" method="GET">
-                <input
+                <input class="campo"
                     type="text"
                     name="q"
                     placeholder="Pesquisar aluno pelo nome ou matricula"
@@ -83,7 +34,18 @@
 
                 <li>
                     <span class="nome">{{ aluno.nome }}</span>
-                    <span class="dados">Matricula: {{ aluno.matricula }}</span>
+                
+                    <span class="dados"> Matrícula: {{ aluno.matricula }} </span>
+                
+                    <div class="acoes">
+                        <a href="{% url 'atualizar_alunos' aluno.id %}">
+                            <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
+                        </a>
+                
+                        <a href="{% url 'excluir_aluno' aluno.id %}">
+                            <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
+                        </a>
+                    </div>
                 </li>
 
                 {% empty %}
@@ -96,11 +58,4 @@
 
         </div>
 
-    </main>
-
-    <footer class="rodape">
-        <p>Sistema pesquisa de alunos</p>
-    </footer>
-
-</body>
-</html>
+{% endblock %}

@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Aluno
 from django.db.models import Q
 
@@ -37,17 +37,31 @@ def lista(request):
     )
 
 def pesquisar(request):
-    termo = request.GET.get('q', '')
+    if request.method == 'GET':
+        nome = request.GET.get('nome', '')
+        alunos = Aluno.objects.filter(nome__icontains = nome)
+        return render(request, 'alunos/pesquisar.html', {'alunos':alunos})
 
-    alunos = []
+def atualizar(request, id):
+    aluno = get_object_or_404(Aluno, id=id)
+    if request.method == 'POST':
+        aluno.matricula = request.POST.get('matricula')
+        aluno.nome = request.POST.get('nome')
+        aluno.cpf = request.POST.get('cpf')
+        aluno.idade = request.POST.get('idade')
+        aluno.email = request.POST.get('email')
+        aluno.telefone = request.POST.get('telefone')
+        aluno.endereco = request.POST.get('endereco')
+        aluno.save()
 
-    if termo:
-        alunos = Aluno.objects.filter(
-            Q(nome__icontains=termo) |
-            Q(matricula__icontains=termo)
-        )
+        return redirect('alunos/pesquisar/')
 
-    return render (request, 'alunos/pesquisar.html', {
-        'alunos':alunos,
-        'termo':termo
-    })
+    return render(request, 'alunos/atualizar.html', {'aluno':aluno})
+
+def excluir(request,id):
+    aluno = get_object_or_404(Aluno, id=id)
+    if request.method == 'POST':
+        aluno.delete()
+        return redirect('alunos/pesquisar/')
+
+    return render(request, 'alunos/excluir.html', {'aluno':aluno})

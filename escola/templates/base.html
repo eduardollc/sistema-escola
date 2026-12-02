@@ -1,0 +1,101 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <title>{% block titulo %}Escola{% endblock %}</title>
+</head>
+<body>
+
+    <header class="titulo-principal">
+        <img src="https://img.icons8.com/?size=100&id=11225&format=png&color=000000" alt="chapeu-formatura">
+        <h1>Escola</h1>
+    </header>
+
+    <aside class="lado-esquerdo">
+        <nav class="menu-lateral">
+
+            <h5>ALUNOS</h5>
+
+            <ul>
+                <li>
+                    <a href="{% url 'lista_alunos' %}"
+                       class="{% if request.resolver_match.url_name == 'lista_alunos' %}ativo{% endif %}">
+                        <img src="https://img.icons8.com/?size=100&id=22396&format=png&color=000000" alt="usuario">
+                        Lista de alunos
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'cadastrar_alunos' %}"
+                       class="{% if request.resolver_match.url_name == 'cadastrar_alunos' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=23374&format=png&color=000000" alt="cadastrar-usuario">
+                        Cadastrar aluno
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'pesquisar_alunos' %}"
+                       class="{% if request.resolver_match.url_name == 'pesquisar_alunos' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=14079&format=png&color=000000" alt="pesquisar">
+                        Pesquisar alunos
+                    </a>
+                </li>
+            </ul>
+
+            <hr>
+
+            <h5>PROFESSORES</h5>
+
+            <ul>
+                <li>
+                    <a href="{% url 'lista_professores' %}"
+                       class="{% if request.resolver_match.url_name == 'lista_professores' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=22396&format=png&color=000000" alt="usuario"> 
+                       Lista de professores
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'cadastrar_professores' %}"
+                       class="{% if request.resolver_match.url_name == 'cadastrar_professores' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=23374&format=png&color=000000" alt="cadastrar-usuario"> 
+                       Cadastrar professor
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'pesquisar_professores' %}"
+                       class="{% if request.resolver_match.url_name == 'pesquisar_professores' %}ativo{% endif %}">
+                        <img src="https://img.icons8.com/?size=100&id=14079&format=png&color=000000" alt="pesquisar">
+                        Pesquisar professor
+                    </a>
+                </li>
+
+            </ul>
+
+            <hr>
+
+            <h5>LIVROS</h5>
+
+        </nav>
+    </aside>
+
+    <main class="centro">
+
+        {% block conteudo %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="rodape">
+        <p>Sistema Escola</p>
+    </footer>
+
+</body>
+</html>
