@@ -15,7 +15,7 @@ Cadastrar aluno
 
             <!-- Campo de pesquisa -->
             <form class="campo-pesquisa" method="GET">
-                <input type="text" placeholder="Pesquisar professor pelo nome ou e-mail">
+                <input class="campo" type="text" placeholder="Pesquisar professor pelo nome ou e-mail">
 
                 <button class="botao" type="submit">
                     Pesquisar
@@ -33,11 +33,11 @@ Cadastrar aluno
                     <span class="dados">e-mail: {{ professor.email }}</span>
 
                     <div class="acoes">
-                        <a href="">
+                        <a href="{% url 'atualizar_professor' professor.id %}">
                             <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
                         </a>
                 
-                        <a href="">
+                        <a href="{% url 'excluir_professor' professor.id %}">
                             <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
                         </a>
                     </div>

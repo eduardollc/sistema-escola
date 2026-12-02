@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Atualizar professor
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel">
+
+    <h2>Atualizar professores</h2>
+    <p>Preencha os dados para atualizar o professor.</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="nome">Nome do professor</label>
+        <input class="campo" type="text" id="nome" name="nome" placeholder="Digite o nome completo" value="{{professor.nome}}">
+
+        <label for="cpf">CPF</label>
+        <input class="campo" type="text" id="cpf" name="cpf" placeholder="00000000000" value="{{professor.cpf}}">
+
+        <label for="email">Email</label>
+        <input class="campo" type="email" id="email" name="email" placeholder="exemplo@email.com" value="{{professor.email}}">
+
+        <label for="telefone">Telefone</label>
+        <input class="campo" type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000" value="{{professor.telefone}}">
+
+        <div class="botoes-atualizar">
+            <input class="botao" type="submit" value="Atualizar">
+            <a class="botao" href="{% url 'pesquisar_professores' %}">Cancelar</a>
+        </div>
+        
+    </form>
+
+</div>
+
+{% endblock %}
