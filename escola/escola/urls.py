@@ -23,4 +23,5 @@ urlpatterns = [
     path('', RedirectView.as_view(url='/alunos/cadastrar/', permanent=False)),
     path("alunos/", include("alunos.urls")),
     path("professor/", include("professor.urls")),
+    path("livros/", include("livros.urls")),
 ]
