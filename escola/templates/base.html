@@ -83,6 +83,32 @@
 
             <h5>LIVROS</h5>
 
+            <ul>
+                <li>
+                    <a href="{% url 'lista_livros' %}"
+                       class="{% if request.resolver_match.url_name == 'lista_livros' %}ativo{% endif %}">
+                        <img src="https://img.icons8.com/?size=100&id=85767&format=png&color=000000" alt="livro">
+                        Lista de livros
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'cadastrar_livros' %}"
+                       class="{% if request.resolver_match.url_name == 'cadastrar_livros' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=14996&format=png&color=000000" alt="cadastrar-livro">
+                        Cadastrar livro
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'pesquisar_livros' %}"
+                       class="{% if request.resolver_match.url_name == 'pesquisar_livros' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=14079&format=png&color=000000" alt="pesquisar">
+                        Pesquisar livros
+                    </a>
+                </li>
+            </ul>
+
         </nav>
     </aside>
 

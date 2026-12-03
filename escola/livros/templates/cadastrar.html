@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Cadastrar livro
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel">
+
+    <h2>Cadastro de livros</h2>
+    <p>Preencha os dados para cadastrar um novo livro.</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="titulo">Título do livro</label>
+        <input class="campo" type="text" id="titulo" name="titulo" placeholder="Digite o título" required>
+
+        <label for="autor">Autor</label>
+        <input class="campo" type="text" id="autor" name="autor" placeholder="Digite o nome do autor" required>
+
+        <label for="isbn">ISBN</label>
+        <input class="campo" type="text" id="isbn" name="isbn" placeholder="Digite o ISBN" required>
+
+        <label for="editora">Editora</label>
+        <input class="campo" type="text" id="editora" name="editora" placeholder="Editora" required>
+
+        <label for="ano">Ano</label>
+        <input class="campo" type="number" id="ano" name="ano" placeholder="ano" required>
+
+        <input class="botao" type="submit" value="Cadastrar livro">
+    </form>
+
+</div>
+
+{% endblock %}

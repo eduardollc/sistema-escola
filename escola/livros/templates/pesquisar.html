@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block titulo %}
+Pesquisar livro
+{% endblock %}
+
+{% block conteudo %}
+
+        <div class="painel">
+
+            <h2>Livros cadastrados</h2>
+            <p>Confira os livros registrados no sistema</p>
+
+            <hr>
+
+            <!-- Campo de pesquisa -->
+            <form class="campo-pesquisa" method="GET">
+                <input class="campo" type="text" placeholder="Pesquisar alivro pelo título ou ISBN">
+
+                <button class="botao" type="submit">
+                    Pesquisar
+                </button>
+            </form>
+
+            <hr>
+
+            <ul>
+
+                {% for livro in livros %}
+
+                <li>
+                    <span class="nome">{{ livro.titulo }}</span>
+                
+                    <span class="dados"> ISBN: {{ livro.isbn }} </span>
+                
+                    <div class="acoes">
+                        <a href="{% url 'atualizar_livros' livro.id %}">
+                            <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
+                        </a>
+                
+                        <a href="{% url 'excluir_livro' livro.id %}">
+                            <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
+                        </a>
+                    </div>
+                </li>
+
+                {% empty %}
+
+                <p>Nenhum livro encontrado.</p>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+{% endblock %}

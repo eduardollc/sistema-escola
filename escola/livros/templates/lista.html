@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Lista livros
+{% endblock %}
+
+{% block conteudo %}
+        
+        <div class="painel">
+
+            <h2>Livros cadastrados</h2>
+            <p>Confira os livros registrados no sistema</p>
+
+            <hr>
+
+            <ul>
+            {% for livro in livros %}
+            <li>
+                <span class="nome">{{ livro.titulo }}</span>
+                <span class="dados">ISBN: {{ livro.isbn }}</span>
+            </li>
+            {% endfor%}
+            </ul>
+
+        </div>
+
+{% endblock %}

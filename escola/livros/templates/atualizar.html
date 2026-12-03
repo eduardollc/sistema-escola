@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Atualizar aluno
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel">
+
+    <h2>Cadastro de alunos</h2>
+    <p>Preencha os dados para cadastrar um novo aluno.</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="titulo">Título do livro</label>
+        <input class="campo" type="text" id="titulo" name="titulo" placeholder="Digite o título" value="{{livro.titulo}}">
+
+        <label for="autor">Autor</label>
+        <input class="campo" type="text" id="autor" name="autor" placeholder="Digite o nome do autor" value="{{livro.autor}}">
+
+        <label for="isbn">ISBN</label>
+        <input class="campo" type="text" id="isbn" name="isbn" placeholder="Digite o ISBN" value="{{livro.isbn}}">
+
+        <label for="editora">Editora</label>
+        <input class="campo" type="text" id="editora" name="editora" placeholder="Editora" value="{{livro.editora}}">
+
+        <label for="ano">Ano</label>
+        <input class="campo" type="number" id="ano" name="ano" placeholder="ano" value="{{livro.ano}}">
+
+        <div class="botoes-atualizar">
+            <input class="botao" type="submit" value="Atualizar">
+            <a class="botao" href="{% url 'pesquisar_livros' %}">Cancelar</a>
+        </div>
+        
+    </form>
+
+</div>
+
+{% endblock %}
