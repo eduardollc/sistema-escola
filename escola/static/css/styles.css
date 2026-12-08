@@ -250,6 +250,21 @@ hr {
     text-decoration: none;
 }
 
+.boas-vindas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* IMAGENS */
+
+    .imagem-chapeu{
+        width: 500px;
+        height: auto;
+    }
+
 
 /* RODAPÉ */
 
@@ -267,8 +282,13 @@ hr {
 }
 
 .rodape p {
-    color: #64748B;
-    font-weight: bold;
+    color: #0F766E;
+    
+}
+
+.rodape a{
+    color: #0F766E;
+    text-decoration: none;
 }
 
 /* RESPONSIVIDADE PARA CELULARES */

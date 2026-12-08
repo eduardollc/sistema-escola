@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block titulo %}Página Inicial{% endblock %}
+{% block conteudo %}
+    
+<div class="painel">
+    <div class="boas-vindas">
+
+        <div class="texto-boas-vindas">
+            <h1>Bem-vindo a Escola!</h1>
+
+            <p>
+                Selecione uma opção no menu de navegação.
+            </p>
+        </div>
+
+        <img class="imagem-chapeu" src="{% static 'imagens/logo-chapeu.png' %}" alt="Chapéu de formatura">
+
+        
+
+    </div>
+</div>
+
+{% endblock %}

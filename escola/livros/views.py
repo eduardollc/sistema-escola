@@ -22,13 +22,13 @@ def cadastrar(request):
 
         livro.save()
 
-    return render(request, 'cadastrar.html')
+    return render(request, 'livros/cadastrar.html')
 
 def lista(request):
     livros = Livro.objects.all()
     return render(
         request,
-        "lista.html",
+        "livros/lista.html",
         {"livros": livros}
     )
 
@@ -36,7 +36,7 @@ def pesquisar(request):
     if request.method == 'GET':
         titulo = request.GET.get('titulo', '')
         livros = Livro.objects.filter(titulo__icontains = titulo)
-        return render(request, 'pesquisar.html', {'livros':livros})
+        return render(request, 'livros/pesquisar.html', {'livros':livros})
 
 def atualizar(request, id):
     livro = get_object_or_404(Livro, id=id)
@@ -49,9 +49,9 @@ def atualizar(request, id):
 
         livro.save()
 
-        return redirect('pesquisar_livros')
+        return redirect('livros/pesquisar_livros')
 
-    return render(request, 'atualizar.html', {'livro':livro})
+    return render(request, 'livros/atualizar.html', {'livro':livro})
 
 def excluir(request,id):
     livro = get_object_or_404(Livro, id=id)
@@ -59,5 +59,5 @@ def excluir(request,id):
         livro.delete()
         return redirect('pesquisar_livros')
 
-    return render(request, 'excluir.html', {'livro':livro})
+    return render(request, 'livros/excluir.html', {'livro':livro})
 
