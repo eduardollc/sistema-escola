@@ -41,7 +41,7 @@ def atualizar(request, id):
         professor.nome = request.POST.get('nome')
         professor.cpf = request.POST.get('cpf')
         professor.email = request.POST.get('email')
-        professor.email = request.POST.get('telefone')
+        professor.telefone = request.POST.get('telefone')
         professor.save()
 
         return redirect('pesquisar_professores')
