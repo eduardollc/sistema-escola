@@ -30,7 +30,7 @@ Pesquisar professor
 
                 <li>
                     <span class="nome">{{ professor.nome }}</span>
-                    <span class="dados">e-mail: {{ professor.email }}</span>
+                    <span class="dados">CPF: {{ professor.cpf }}</span>
 
                     <div class="acoes">
                         <a href="{% url 'atualizar_professor' professor.id %}">

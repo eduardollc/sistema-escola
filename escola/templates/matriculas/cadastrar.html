@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Matrícular aluno
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel">
+
+    <h2>Matrícula de alunos</h2>
+    <p>Preencha os dados para matrícular um novo aluno.</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="nome">Aluno</label>
+        <select class="campo" name="aluno_id" required>
+            <option value="">Selecione um aluno</option>
+            {% for aluno in alunos %}
+            <option value="{{ aluno.id }}">{{ aluno.nome }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="numero">Número</label>
+        <input class="campo" type="text" id="numero" name="numero" placeholder="Digite o número da matricula" required>
+
+        <label for="curso">Curso</label>
+        <input class="campo" type="text" id="curso" name="curso" placeholder="Digite o nome do curso" required>
+
+        <label for="situacao">Situação/label>
+        <select class="campo" id="situacao" name="situacao" required>
+            <option value="ATIVA">Ativa</option>
+            <option value="CANCELADA">Cancelada</option>
+            <option value="TRANCADA">Trancada</option>
+        </select>
+
+        <input class="botao" type="submit" value="Matricular aluno">
+    </form>
+
+</div>
+
+{% endblock %}

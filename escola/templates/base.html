@@ -20,6 +20,15 @@
     <aside class="lado-esquerdo">
         <nav class="menu-lateral">
 
+            <h5>HOME</h5>
+
+            <a href="{% url 'index' %}" class="{% if request.resolver_match.url_name == 'index' %}ativo{% endif %}">
+                <img src="https://img.icons8.com/?size=100&id=83326&format=png&color=000000" alt="home">
+                Início
+            </a>
+
+            <hr>
+
             <h5>ALUNOS</h5>
 
             <ul>
@@ -44,6 +53,17 @@
                        class="{% if request.resolver_match.url_name == 'pesquisar_alunos' %}ativo{% endif %}">
                        <img src="https://img.icons8.com/?size=100&id=14079&format=png&color=000000" alt="pesquisar">
                         Pesquisar alunos
+                    </a>
+                </li>
+            </ul>
+
+            <h5>MATRÍCULA</h5>
+
+            <ul>
+                <li>
+                    <a href="{% url 'cadastrar_matricula' %}" class="{% if request.resolver_match.url_name == 'cadastrar_matricula' %}ativo{% endif %}">
+                        <img src="https://img.icons8.com/?size=100&id=c-Ca_y7rxxo8&format=png&color=000000" alt="img_matricula">
+                        Matrícular aluno
                     </a>
                 </li>
             </ul>
@@ -120,7 +140,7 @@
     </main>
 
     <footer class="rodape">
-        <p>Sistema Escolar © 2025. Todos os direitos reservados.
+        <p>Sistema Escolar © 2026. Todos os direitos reservados.
         | Desenvolvido por <a href="https://github.com/eduardollc" target="_blank">@eduardollc</a></p>
     </footer>
 

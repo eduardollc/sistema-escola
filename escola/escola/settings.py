@@ -48,7 +48,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'alunos',
     'professor',
-    'livros'
+    'livros',
+    'matriculas',
 ]
 
 MIDDLEWARE = [
