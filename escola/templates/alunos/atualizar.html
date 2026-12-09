@@ -17,9 +17,6 @@ Atualizar aluno
     <form method="POST">
         {% csrf_token %}
 
-        <label for="matricula">Matrícula</label>
-        <input class="campo" type="text" id="matricula" name="matricula" placeholder="Digite a matrícula" value="{{aluno.matricula}}">
-
         <label for="nome">Nome do aluno</label>
         <input class="campo" type="text" id="nome" name="nome" placeholder="Digite o nome completo" value="{{aluno.nome}}">
 

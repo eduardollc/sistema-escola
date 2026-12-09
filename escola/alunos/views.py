@@ -6,7 +6,6 @@ from django.db.models import Q
 
 def cadastrar(request):
     if request.method == 'POST':
-        matricula = request.POST['matricula']
         nome = request.POST['nome']
         cpf = request.POST['cpf']
         idade = request.POST['idade']
@@ -15,7 +14,6 @@ def cadastrar(request):
         endereco =  request.POST['endereco']
 
         aluno = Aluno(
-            matricula=matricula,
             nome=nome,
             cpf=cpf,
             idade=idade,
@@ -45,7 +43,6 @@ def pesquisar(request):
 def atualizar(request, id):
     aluno = get_object_or_404(Aluno, id=id)
     if request.method == 'POST':
-        aluno.matricula = request.POST.get('matricula')
         aluno.nome = request.POST.get('nome')
         aluno.cpf = request.POST.get('cpf')
         aluno.idade = request.POST.get('idade')

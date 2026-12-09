@@ -12,14 +12,8 @@ Pesquisar aluno
 
             <hr>
 
-            <!-- Campo de pesquisa -->
             <form class="campo-pesquisa" method="GET">
-                <input class="campo"
-                    type="text"
-                    name="q"
-                    placeholder="Pesquisar aluno pelo nome ou matricula"
-                    value="{{ termo }}"
-                >
+                <input class="campo"type="text"placeholder="Pesquisar aluno pelo nome">
 
                 <button class="botao" type="submit">
                     Pesquisar
@@ -35,7 +29,7 @@ Pesquisar aluno
                 <li>
                     <span class="nome">{{ aluno.nome }}</span>
                 
-                    <span class="dados"> Matrícula: {{ aluno.matricula }} </span>
+                    <span class="dados"> CPF: {{ aluno.cpf }} </span>
                 
                     <div class="acoes">
                         <a href="{% url 'atualizar_alunos' aluno.id %}">
