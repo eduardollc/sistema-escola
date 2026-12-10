@@ -216,6 +216,39 @@ hr {
     align-items: center;
 }
 
+/* CARTAO */
+.tabela{
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+.tabela p{
+    color: #031816;
+}
+
+.separacao {
+    border-right: 1px solid #D1D5DB;
+    padding-right: 20px;
+    padding-left: 20px;
+
+}
+
+.ultimo {
+    padding-left: 20px;
+}
+
+.destaque {
+    background-color: #87ccc6;
+    border-radius: 100px;
+    padding: 5px 10px;
+    
+}
+
 /* BOTÃO */
 
 .botao {
