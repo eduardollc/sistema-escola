@@ -22,3 +22,11 @@ def cadastrar(request):
 
     alunos = Aluno.objects.all()
     return render(request, 'matriculas/cadastrar.html', {'alunos':alunos})
+
+def lista(request):
+    matriculas = Matricula.objects.all()
+    return render(
+        request,
+        "matriculas/lista.html",
+        {"matriculas": matriculas}
+    )
