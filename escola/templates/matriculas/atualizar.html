@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Atualizar matrícula
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel">
+
+    <h2>Atualização de alunos</h2>
+    <p>Preencha os dados para atualizar um aluno.</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="nome">Aluno</label>
+        <input class="campo" type="text" id="nome" name="nome" value="{{matricula.aluno.nome}}" readonly>
+
+        <label for="numero">Número</label>
+        <input class="campo" type="text" id="numero" name="numero" value="{{matricula.numero}}">
+
+        <label for="curso">Curso</label>
+        <input class="campo" type="text" id="curso" name="curso" value="{{matricula.curso}}">
+
+        <label for="situacao">Situação</label>
+        <select class="campo" id="situacao" name="situacao" required value="{{matricula.situacao}}">
+            <option value="ATIVA">Ativa</option>
+            <option value="CANCELADA">Cancelada</option>
+            <option value="TRANCADA">Trancada</option>
+        </select>
+
+        <div class="botoes-atualizar">
+            <input class="botao" type="submit" value="Atualizar">
+            <a class="botao" href="{% url 'pesquisar_matriculas' %}">Cancelar</a>
+        </div>
+        
+    </form>
+
+</div>
+
+{% endblock %}

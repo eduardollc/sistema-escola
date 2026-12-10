@@ -32,6 +32,15 @@
             <h5>ALUNOS</h5>
 
             <ul>
+                
+                <li>
+                    <a href="{% url 'cadastrar_alunos' %}"
+                       class="{% if request.resolver_match.url_name == 'cadastrar_alunos' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=23374&format=png&color=000000" alt="cadastrar-usuario">
+                        Cadastrar aluno
+                    </a>
+                </li>
+
                 <li>
                     <a href="{% url 'lista_alunos' %}"
                        class="{% if request.resolver_match.url_name == 'lista_alunos' %}ativo{% endif %}">
@@ -40,13 +49,6 @@
                     </a>
                 </li>
 
-                <li>
-                    <a href="{% url 'cadastrar_alunos' %}"
-                       class="{% if request.resolver_match.url_name == 'cadastrar_alunos' %}ativo{% endif %}">
-                       <img src="https://img.icons8.com/?size=100&id=23374&format=png&color=000000" alt="cadastrar-usuario">
-                        Cadastrar aluno
-                    </a>
-                </li>
 
                 <li>
                     <a href="{% url 'pesquisar_alunos' %}"
@@ -72,6 +74,15 @@
                         Lista de matriculas
                     </a>
                 </li>
+
+                <li>
+                    <a href="{% url 'pesquisar_matriculas' %}"
+                       class="{% if request.resolver_match.url_name == 'pesquisar_matriculas' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=14079&format=png&color=000000" alt="pesquisar">
+                        Pesquisar matrículas
+                    </a>
+                </li>
+
             </ul>
 
             <hr>
@@ -79,19 +90,20 @@
             <h5>PROFESSORES</h5>
 
             <ul>
-                <li>
-                    <a href="{% url 'lista_professores' %}"
-                       class="{% if request.resolver_match.url_name == 'lista_professores' %}ativo{% endif %}">
-                       <img src="https://img.icons8.com/?size=100&id=82758&format=png&color=000000" alt="lista"> 
-                       Lista de professores
-                    </a>
-                </li>
 
                 <li>
                     <a href="{% url 'cadastrar_professores' %}"
                        class="{% if request.resolver_match.url_name == 'cadastrar_professores' %}ativo{% endif %}">
                        <img src="https://img.icons8.com/?size=100&id=23374&format=png&color=000000" alt="cadastrar-usuario"> 
                        Cadastrar professor
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'lista_professores' %}"
+                       class="{% if request.resolver_match.url_name == 'lista_professores' %}ativo{% endif %}">
+                       <img src="https://img.icons8.com/?size=100&id=82758&format=png&color=000000" alt="lista"> 
+                       Lista de professores
                     </a>
                 </li>
 
@@ -110,19 +122,20 @@
             <h5>LIVROS</h5>
 
             <ul>
-                <li>
-                    <a href="{% url 'lista_livros' %}"
-                       class="{% if request.resolver_match.url_name == 'lista_livros' %}ativo{% endif %}">
-                        <img src="https://img.icons8.com/?size=100&id=82758&format=png&color=000000" alt="livro">
-                        Lista de livros
-                    </a>
-                </li>
 
                 <li>
                     <a href="{% url 'cadastrar_livros' %}"
                        class="{% if request.resolver_match.url_name == 'cadastrar_livros' %}ativo{% endif %}">
                        <img src="https://img.icons8.com/?size=100&id=14996&format=png&color=000000" alt="cadastrar-livro">
                         Cadastrar livro
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'lista_livros' %}"
+                       class="{% if request.resolver_match.url_name == 'lista_livros' %}ativo{% endif %}">
+                        <img src="https://img.icons8.com/?size=100&id=82758&format=png&color=000000" alt="livro">
+                        Lista de livros
                     </a>
                 </li>
 

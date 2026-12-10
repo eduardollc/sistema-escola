@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block titulo %}
+Pesquisar matrícula
+{% endblock %}
+
+{% block conteudo %}
+
+        <div class="painel">
+
+            <h2>Alunos matrículados</h2>
+            <p>Confira os alunos matrículados no sistema</p>
+
+            <hr>
+
+            <form class="campo-pesquisa" method="GET">
+                <input class="campo"type="text"placeholder="Pesquisar matricula pelo nome ou número">
+
+                <button class="botao" type="submit">
+                    Pesquisar
+                </button>
+            </form>
+
+            <hr>
+
+            <ul>
+
+                {% for matricula in matriculas %}
+
+                <li>
+                    <span class="nome">{{ matricula.aluno.nome }}</span>
+                
+                    <span class="dados"> Número: {{ matricula.numero }} </span>
+                
+                    <div class="acoes">
+                        <a href="{% url 'atualizar_matriculas' matricula.id %}">
+                            <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
+                        </a>
+                
+                        <a href="{% url 'excluir_matricula' matricula.id %}">
+                            <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
+                        </a>
+                    </div>
+                </li>
+
+                {% empty %}
+
+                <p>Nenhum aluno encontrado.</p>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+{% endblock %}
