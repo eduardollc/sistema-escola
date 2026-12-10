@@ -15,6 +15,12 @@ body {
     grid-template-rows: 80px 1fr 50px;
 }
 
+hr {
+    border: none;
+    border-top: 1px solid #E2E8F0;
+    margin: 15px 0;
+}
+
 /* CABEÇALHO */
 
 .titulo-principal {
@@ -109,7 +115,7 @@ body {
 
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
 
     grid-column: 2;
     grid-row: 2;
@@ -118,12 +124,6 @@ body {
 
 .centro p {
     margin-top: 10px;
-}
-
-hr {
-    border: none;
-    border-top: 1px solid #E2E8F0;
-    margin: 15px 0;
 }
 
 /* Painel*/
@@ -216,38 +216,45 @@ hr {
     align-items: center;
 }
 
-/* CARTAO */
-.tabela{
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    gap: 10px;
-
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
+/* PAINEL TABELA */
+.painel-tabela{
+    max-width: 80%;
+    height: 100%;
 }
 
-.tabela p{
+/* TABELA */
+
+.tabela{
+    border: 1px solid #D1D5DB;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    table-layout: fixed;
+    width: 80%;
+}
+
+.tabela td{
+padding-left: 50px;
+}
+
+.tabela p {
     color: #031816;
 }
 
+.destaque {
+    background-color: #95cec9;
+    border-radius: 100px;
+    padding: 4px 10px;
+    white-space: nowrap;
+}
+
+
 .separacao {
     border-right: 1px solid #D1D5DB;
-    padding-right: 20px;
-    padding-left: 20px;
-
+    padding-right: 15px;
+    padding-left: 15px;
 }
 
-.ultimo {
-    padding-left: 20px;
-}
-
-.destaque {
-    background-color: #87ccc6;
-    border-radius: 100px;
-    padding: 5px 10px;
-    
-}
 
 /* BOTÃO */
 

@@ -6,7 +6,7 @@ Lista alunos
 
 {% block conteudo %}
         
-        <div class="painel">
+        <div class="painel painel-tabela">
 
             <h2>Alunos cadastrados</h2>
             <p>Confira os alunos registrados no sistema</p>
@@ -20,11 +20,19 @@ Lista alunos
                 <table class="tabela">
 
                 <tr>
+                    
 
                     <td class="separacao">
                     <strong>{{aluno.nome}}</strong>
-                    <p class="destaque">Matrícula:</p>
+                    <p class="destaque">Matrícula:
+                        {% for matricula in aluno.matricula_set.all %}
+                            {{ matricula.numero }}
+                        {% empty %}
+                            Aluno não esta matrículado
+                        {% endfor %}
+                    </p>
                     </td>
+                    
 
                     <td class="separacao">
                         <p>CPF:{{aluno.cpf}}</p>
