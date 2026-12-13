@@ -222,6 +222,10 @@ hr {
     height: 100%;
 }
 
+.painel-tabela .botao{
+    max-width: 600px;
+}
+
 /* TABELA */
 
 .tabela{
