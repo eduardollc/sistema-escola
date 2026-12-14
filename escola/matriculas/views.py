@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from alunos.models import Aluno
 from .models import Matricula
+from disciplinas.models import Disciplina, MatriculaDisciplina
 
 # Create your views here.
 def cadastrar(request):
@@ -10,6 +11,8 @@ def cadastrar(request):
         curso = request.POST['curso']
         situacao = request.POST['situacao']
 
+        disciplinas = request.POST.getlist('disciplinas')
+
         matricula = Matricula(
             aluno_id=aluno_id,
             numero=numero,
@@ -18,18 +21,23 @@ def cadastrar(request):
         )
 
         matricula.save()
+        
+
+        for disciplina_id in disciplinas:
+            MatriculaDisciplina.objects.create(
+                matricula=matricula,
+                disciplina_id=disciplina_id
+            )
+
         return redirect('cadastrar_matricula')
 
     alunos = Aluno.objects.all()
-    return render(request, 'matriculas/cadastrar.html', {'alunos':alunos})
+    disciplinas = Disciplina.objects.all()
+    return render(request, 'matriculas/cadastrar.html', {'alunos':alunos, 'disciplinas':disciplinas})
 
 def lista(request):
     matriculas = Matricula.objects.all()
-    return render(
-        request,
-        "matriculas/lista.html",
-        {"matriculas": matriculas}
-    )
+    return render(request, 'matriculas/lista.html', {"matriculas": matriculas})
 
 def pesquisar(request):
     if request.method == 'GET':
@@ -39,6 +47,7 @@ def pesquisar(request):
 
 def atualizar(request, id):
     matricula = get_object_or_404(Matricula, id=id)
+
     if request.method == 'POST':
         matricula.numero = request.POST.get('numero')
         matricula.curso = request.POST.get('curso')
@@ -46,9 +55,29 @@ def atualizar(request, id):
 
         matricula.save()
 
+        disciplinas = request.POST.getlist('disciplinas')
+
+        MatriculaDisciplina.objects.filter(matricula=matricula).delete()
+
+        for disciplina_id in disciplinas:
+            MatriculaDisciplina.objects.create(
+                matricula=matricula,
+                disciplina_id=disciplina_id
+            )
+
         return redirect('pesquisar_matriculas')
 
-    return render(request, 'matriculas/atualizar.html', {'matricula':matricula})
+    alunos = Aluno.objects.all()
+    disciplinas = Disciplina.objects.all()
+
+    disciplinas_selecionadas = MatriculaDisciplina.objects.filter(matricula=matricula)
+
+    return render(request, 'matriculas/atualizar.html', {
+        'matricula': matricula,
+        'alunos': alunos,
+        'disciplinas': disciplinas,
+        'disciplinas_selecionadas': disciplinas_selecionadas
+    })
 
 def excluir(request,id):
     matricula = get_object_or_404(Matricula, id=id)

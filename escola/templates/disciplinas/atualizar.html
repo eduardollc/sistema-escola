@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Atualizar disciplina
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel">
+
+    <h2>Atualização de disciplina</h2>
+    <p>Preencha os dados para atualizar a disciplina.</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="professor_id">Professor</label>
+        <select class="campo" name="professor_id" id="professor_id">
+            <option value="">Nenhum professor</option>
+            {% for professor in professores %}
+            <option value="{{ professor.id }}" {% if disciplina.professor_id == professor.id %}selected{% endif %}>{{ professor.nome }}</option>
+            {% endfor %}
+        </select>
+
+
+        <label for="nome">Disciplina</label>
+        <input class="campo" type="text" id="nome" name="nome" value="{{disciplina.nome}}">
+
+        <label for="carga_horaria">Carga horária</label>
+        <input class="campo" type="number" id="carga_horaria" name="carga_horaria" value="{{disciplina.carga_horaria}}">
+
+        <label for="descricao">Descrição</label>
+        <textarea class="campo" name="descricao" id="descricao" rows="4">{{disciplina.descricao}}</textarea>
+
+        <div class="botoes-atualizar">
+            <input class="botao" type="submit" value="Atualizar">
+            <a class="botao" href="{% url 'pesquisar_disciplinas' %}">Cancelar</a>
+        </div>
+        
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% block titulo %}
 Pesquisar aluno
@@ -5,7 +6,7 @@ Pesquisar aluno
 
 {% block conteudo %}
 
-        <div class="painel">
+        <div class="painel painel-tabela">
 
             <h2>Alunos cadastrados</h2>
             <p>Confira os alunos registrados no sistema</p>
@@ -13,7 +14,7 @@ Pesquisar aluno
             <hr>
 
             <form class="campo-pesquisa" method="GET">
-                <input class="campo"type="text"placeholder="Pesquisar aluno pelo nome">
+                <input class="campo" type="text" name="nome" placeholder="Pesquisar aluno pelo nome">
 
                 <button class="botao" type="submit">
                     Pesquisar
@@ -22,35 +23,51 @@ Pesquisar aluno
 
             <hr>
 
-            <ul>
+            {% for aluno in alunos %}
 
-                {% for aluno in alunos %}
+                <table class="tabela">
 
-                
+                    <tr>
 
-                <li>
-                    <span class="nome">{{ aluno.nome }}</span>
-                
-                    <span class="dados"> CPF: {{ aluno.cpf }} </span>
-                
-                    <div class="acoes">
-                        <a href="{% url 'atualizar_alunos' aluno.id %}">
-                            <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
-                        </a>
-                
-                        <a href="{% url 'excluir_aluno' aluno.id %}">
-                            <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
-                        </a>
-                    </div>
-                </li>
+                        <td class="separacao">
+                            <strong>{{aluno.nome}}</strong>
+                            <p>Matrícula:
+                                {% for matricula in aluno.matricula_set.all %}
+                                    {{ matricula.numero }}
+                                {% empty %}
+                                    Aluno não esta matrículado
+                                {% endfor %}
+                            </p>
+                        </td>
 
-                {% empty %}
+                        <td class="separacao">
+                            <p>CPF:{{aluno.cpf}}</p>
+                            <p>Idade:{{aluno.idade}}</p>
+                            <p>E-mail:{{aluno.email}}</p>
+                        </td>
 
-                <p>Nenhum aluno encontrado.</p>
+                        <td class="separacao">
+                            <p>Telefone:{{aluno.telefone}}</p>
+                            <p>Endereço:{{aluno.endereco}}</p>
+                        </td>
 
-                {% endfor %}
+                        <td class="ultimo">
+                            <div class="acoes">
+                                <a href="{% url 'atualizar_alunos' aluno.id %}">
+                                    <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
+                                </a>
 
-            </ul>
+                                <a href="{% url 'excluir_aluno' aluno.id %}">
+                                    <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
+                                </a>
+                            </div>
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            {% endfor %}
 
         </div>
 

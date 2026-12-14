@@ -5,7 +5,7 @@ Pesquisar matrícula
 
 {% block conteudo %}
 
-        <div class="painel">
+        <div class="painel painel-tabela">
 
             <h2>Alunos matrículados</h2>
             <p>Confira os alunos matrículados no sistema</p>
@@ -13,7 +13,7 @@ Pesquisar matrícula
             <hr>
 
             <form class="campo-pesquisa" method="GET">
-                <input class="campo"type="text"placeholder="Pesquisar matricula pelo nome ou número">
+                <input class="campo"type="text" name="numero" placeholder="Pesquisar matricula pelo número">
 
                 <button class="botao" type="submit">
                     Pesquisar
@@ -22,16 +22,27 @@ Pesquisar matrícula
 
             <hr>
 
-            <ul>
+            {% for matricula in matriculas %}
+            <table class="tabela">
 
-                {% for matricula in matriculas %}
+                <tr>
+                    
+                    <td class="separacao">
+                    <strong>{{matricula.aluno.nome}}</strong>
+                    <p>Matrícula: {{matricula.numero}}</p>
+                    </td>
+                    
+                    <td class="separacao">
+                        <p>Curso: {{matricula.curso}}</p>
+                    </td>
 
-                <li>
-                    <span class="nome">{{ matricula.aluno.nome }}</span>
-                
-                    <span class="dados"> Número: {{ matricula.numero }} </span>
-                
-                    <div class="acoes">
+                    <td class="separacao">
+                        <p>Data da matrícula: {{matricula.data_maticula}}</p>
+                        <p>Situação: {{matricula.situacao}}</p>
+                    </td>
+
+                    <td class="ultimo">
+                        <div class="acoes">
                         <a href="{% url 'atualizar_matriculas' matricula.id %}">
                             <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
                         </a>
@@ -39,16 +50,17 @@ Pesquisar matrícula
                         <a href="{% url 'excluir_matricula' matricula.id %}">
                             <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
                         </a>
-                    </div>
-                </li>
+                        </div>
+                    </td>
 
-                {% empty %}
+                </tr>
+                
+            </table>
+            {% empty %}
 
-                <p>Nenhum aluno encontrado.</p>
+            <p>Aluno não está matrículado.</p>
 
-                {% endfor %}
-
-            </ul>
+            {% endfor%}
 
         </div>
 

@@ -21,7 +21,14 @@ Excluir aluno
           <ul>
          <li>
              <span class="nome">{{ aluno.nome }}</span>
-             <span class="dados">CPF: {{ aluno.cpf }}</span>
+             <span class="dados">
+                Matrícula:
+                {% for matricula in aluno.matricula_set.all %}
+                    {{ matricula.numero }}
+                {% empty %}
+                    Aluno não esta matrículado
+                {% endfor %}
+             </span>
          </li>
          </ul>
 

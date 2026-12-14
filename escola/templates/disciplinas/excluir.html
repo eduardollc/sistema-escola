@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Excluir disciplina
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="painel painel-tabela">
+
+    <h2>Excluir disciplina</h2>
+
+    <p>Confirme para excluir permanentemente esta disciplina</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <ul>
+         <li>
+             <span class="nome">{{ disciplina.nome }}</span>
+             <span class="dados">Carga horária: {{ disciplina.carga_horaria }} horas</span>
+         </li>
+         </ul>
+
+        <div class="botoes-atualizar">
+            <input class="botao" type="submit" value="Excluir">
+            <a class="botao" href="{% url 'pesquisar_disciplinas' %}">Cancelar</a>
+        </div>
+        
+    </form>
+
+</div>
+
+{% endblock %}

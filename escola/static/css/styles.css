@@ -12,7 +12,7 @@ body {
     min-height: 100vh;
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
-    grid-template-rows: 80px 1fr 50px;
+    grid-template-rows: 80px minmax(0, 1fr) 50px;
 }
 
 hr {
@@ -58,7 +58,6 @@ hr {
     padding: 25px;
     border-right: 1px solid #E2E8F0;
 }
-
 
 .menu-lateral ul {
     list-style: none;
@@ -202,7 +201,7 @@ hr {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 20px;
+    gap: 8px;
     min-width: 65px;
 }
 
@@ -216,10 +215,12 @@ hr {
     align-items: center;
 }
 
+
 /* PAINEL TABELA */
+
 .painel-tabela{
     max-width: 80%;
-    height: 100%;
+    height: auto;
 }
 
 .painel-tabela .botao{
@@ -232,32 +233,33 @@ hr {
     border: 1px solid #D1D5DB;
     border-radius: 10px;
     margin-bottom: 10px;
-    padding: 10px;
+    padding: 5px;
     table-layout: fixed;
-    width: 80%;
+    width: 100%;
 }
 
 .tabela td{
-padding-left: 50px;
+    padding: 0px 15px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
 }
 
 .tabela p {
     color: #031816;
 }
 
-.destaque {
-    background-color: #95cec9;
-    border-radius: 100px;
-    padding: 4px 10px;
-    white-space: nowrap;
-}
-
-
 .separacao {
     border-right: 1px solid #D1D5DB;
-    padding-right: 15px;
-    padding-left: 15px;
 }
+
+.ultimo {
+    width: 12%;
+}
+
+.ultimo .acoes {
+    justify-content: center;
+}
+
 
 
 /* BOTÃO */

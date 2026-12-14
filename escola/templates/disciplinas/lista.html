@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Lista disciplinas
+{% endblock %}
+
+{% block conteudo %}
+        
+        <div class="painel painel-tabela">
+
+            <h2>Disciplinas do sistema</h2>
+            <p>Confira as disciplinas cadastrados no sistema</p>
+
+            <hr>
+
+            {% for disciplina in disciplinas %}
+
+            <table class="tabela">
+                <tr>
+
+                    <td class="separacao">
+                        <strong>{{disciplina.nome}}</strong>
+                    </td>
+
+                    <td>
+                        <p>
+                            Professor:
+                            {% if disciplina.professor %}
+                                {{ disciplina.professor.nome }}
+                            {% else %}
+                                Nenhum professor vinculado
+                            {% endif %}
+                        </p>
+                        <p>Carga horária: {{disciplina.carga_horaria}} horas</p>
+                    </td>
+
+                </tr>
+            </table>
+
+            {% endfor%}
+            
+        </div>
+
+{% endblock %}

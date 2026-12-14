@@ -24,7 +24,7 @@ Lista alunos
 
                     <td class="separacao">
                     <strong>{{aluno.nome}}</strong>
-                    <p class="destaque">Matrícula:
+                    <p>Matrícula:
                         {% for matricula in aluno.matricula_set.all %}
                             {{ matricula.numero }}
                         {% empty %}
@@ -40,7 +40,7 @@ Lista alunos
                         <p>E-mail:{{aluno.email}}</p>
                     </td>
 
-                    <td class="ultimo">
+                    <td class="separacao">
                         <p>Telefone:{{aluno.telefone}}</p>
                         <p>Endereço:{{aluno.endereco}}</p>
                     </td>

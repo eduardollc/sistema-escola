@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block titulo %}
+Pesquisar disciplina
+{% endblock %}
+
+{% block conteudo %}
+
+       <div class="painel painel-tabela">
+
+            <h2>Disciplinas do sistema</h2>
+            <p>Confira as disciplinas registrados no sistema</p>
+
+            <hr>
+
+            <form class="campo-pesquisa" method="GET">
+                <input class="campo" type="text" name="nome" placeholder="Pesquisar disciplina pelo nome">
+
+                <button class="botao" type="submit">
+                    Pesquisar
+                </button>
+            </form>
+
+            <hr>
+
+            {% for disciplina in disciplinas %}
+
+            <table class="tabela">
+                <tr>
+
+                    <td class="separacao">
+                        <strong>{{disciplina.nome}}</strong>
+                    </td>
+
+                    <td class="separacao">
+                        <p>
+                           Professor:
+                           {% if disciplina.professor %}
+                               {{disciplina.professor.nome}}
+                           {% else %}
+                               Professor não está vinculado
+                           {% endif %}
+                        </p>
+                        <p>Carga horária: {{disciplina.carga_horaria}} horas</p>
+                    </td>
+
+                    <td class="ultimo">
+                        <div class="acoes">
+                            <a href="{% url 'atualizar_disciplina' disciplina.id %}">
+                                <img src="https://img.icons8.com/?size=100&id=86373&format=png&color=000000" alt="editar">
+                            </a>
+                            <a href="{% url 'excluir_disciplina' disciplina.id %}">
+                                <img src="https://img.icons8.com/?size=100&id=85081&format=png&color=000000" alt="excluir">
+                            </a>
+                        </div>
+                    </td>
+
+                </tr>
+            </table>
+
+            {% empty %}
+
+            <p>Não existe essa disciplina.</p>
+
+            {% endfor%}
+
+        </div>
+
+{% endblock %}

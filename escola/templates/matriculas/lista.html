@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block titulo %}
@@ -6,21 +7,36 @@ Lista matrículas
 
 {% block conteudo %}
         
-        <div class="painel">
+        <div class="painel painel-tabela">
 
-            <h2>Alunos matrículados</h2>
-            <p>Confira os alunos matrículados no sistema</p>
+            <h2>Alunos matriculados</h2>
+            <p>Confira os alunos matriculados no sistema</p>
 
             <hr>
 
-            <ul>
             {% for matricula in matriculas %}
-            <li>
-                <span class="nome">{{ matricula.aluno.nome }}</span>
-                <span class="dados">Número: {{ matricula.numero }}</span>
-            </li>
+            <table class="tabela">
+
+                <tr>
+                    
+                    <td class="separacao">
+                    <strong>{{matricula.aluno.nome}}</strong>
+                    <p>Matrícula: {{matricula.numero}}</p>
+                    </td>
+                    
+                    <td class="separacao">
+                        <p>Curso: {{matricula.curso}}</p>
+                    </td>
+
+                    <td class="separacao">
+                        <p>Data da matrícula: {{matricula.data_maticula}}</p>
+                        <p>Situação: {{matricula.situacao}}</p>
+                    </td>
+
+                </tr>
+                
+            </table>
             {% endfor%}
-            </ul>
 
         </div>
 

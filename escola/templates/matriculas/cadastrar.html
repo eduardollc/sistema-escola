@@ -31,6 +31,22 @@ Matrícular aluno
         <label for="curso">Curso</label>
         <input class="campo" type="text" id="curso" name="curso" placeholder="Digite o nome do curso" required>
 
+        <hr>
+
+        <label for="nome">Disciplinas</label>
+        <p>Selecione as disciplinas que o aluno ira cursar</p>
+        {% for disciplina in disciplinas %}
+        <div class="campo">
+            <input type="checkbox" name="disciplinas" value="{{ disciplina.id }}">
+            {{ disciplina.nome }}
+            <p>Carga horária: {{disciplina.carga_horaria}} horas</p>
+        </div>
+        {% empty %}
+        <p>Nenhuma disciplina cadastrada.</p>
+        {% endfor %}
+
+        <hr>
+
         <label for="situacao">Situação</label>
         <select class="campo" id="situacao" name="situacao" required>
             <option value="ATIVA">Ativa</option>
