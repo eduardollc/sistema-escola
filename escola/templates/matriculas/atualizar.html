@@ -33,6 +33,22 @@ Atualizar matrícula
             <option value="TRANCADA">Trancada</option>
         </select>
 
+        <hr>
+
+        <label for="nome">Disciplinas</label>
+        <p>Selecione as disciplinas que o aluno ira cursar</p>
+        {% for disciplina in disciplinas %}
+        <div class="campo">
+            <input type="checkbox" name="disciplinas" value="{{ disciplina.id }}">
+            {{ disciplina.nome }}
+            <p>Carga horária: {{disciplina.carga_horaria}} horas</p>
+        </div>
+        {% empty %}
+        <p>Nenhuma disciplina cadastrada.</p>
+        {% endfor %}
+
+        <hr>
+
         <div class="botoes-atualizar">
             <input class="botao" type="submit" value="Atualizar">
             <a class="botao" href="{% url 'pesquisar_matriculas' %}">Cancelar</a>
