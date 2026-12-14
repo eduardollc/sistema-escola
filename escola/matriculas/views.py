@@ -70,7 +70,7 @@ def atualizar(request, id):
     alunos = Aluno.objects.all()
     disciplinas = Disciplina.objects.all()
 
-    disciplinas_selecionadas = MatriculaDisciplina.objects.filter(matricula=matricula)
+    disciplinas_selecionadas = list(MatriculaDisciplina.objects.filter(matricula=matricula).values_list('disciplina_id', flat=True))
 
     return render(request, 'matriculas/atualizar.html', {
         'matricula': matricula,
